@@ -1,0 +1,92 @@
+{
+  "dataset": "soil_data.csv",
+  "cleaning": {
+    "rows_raw": 3000,
+    "rows_after_label_filter": 3000,
+    "missing_values_before": {
+      "pH": 30,
+      "moisture": 30,
+      "N": 30,
+      "P": 30,
+      "K": 30
+    },
+    "rows_final": 3000
+  },
+  "train_rows": 2400,
+  "test_rows": 600,
+  "class_distribution": {
+    "Good": 1543,
+    "Moderate": 957,
+    "Poor": 500
+  },
+  "comparison": [
+    {
+      "model": "Baseline: Logistic Regression",
+      "accuracy": 0.7916666666666666,
+      "precision_macro": 0.7604918032786886,
+      "recall_macro": 0.7294558249603235,
+      "f1_macro": 0.7395146877949608,
+      "cv_f1_macro_5fold": 0.7715994210663278
+    },
+    {
+      "model": "Random Forest",
+      "accuracy": 0.89,
+      "precision_macro": 0.8892495158990505,
+      "recall_macro": 0.8743238053282276,
+      "f1_macro": 0.8812308869562964,
+      "cv_f1_macro_5fold": 0.8900928072460413
+    }
+  ],
+  "selected_model": "Random Forest",
+  "confusion_matrix": {
+    "labels": [
+      "Poor",
+      "Moderate",
+      "Good"
+    ],
+    "matrix": [
+      [
+        85,
+        15,
+        0
+      ],
+      [
+        7,
+        160,
+        24
+      ],
+      [
+        0,
+        20,
+        289
+      ]
+    ]
+  },
+  "per_class": {
+    "Poor": {
+      "precision": 0.9239130434782609,
+      "recall": 0.85,
+      "f1-score": 0.8854166666666666,
+      "support": 100.0
+    },
+    "Moderate": {
+      "precision": 0.8205128205128205,
+      "recall": 0.837696335078534,
+      "f1-score": 0.8290155440414507,
+      "support": 191.0
+    },
+    "Good": {
+      "precision": 0.9233226837060703,
+      "recall": 0.9352750809061489,
+      "f1-score": 0.9292604501607717,
+      "support": 309.0
+    }
+  },
+  "feature_importance": {
+    "pH": 0.2224441854037612,
+    "moisture": 0.0588628713725876,
+    "N": 0.21875499009303512,
+    "P": 0.24359560314839807,
+    "K": 0.2563423499822179
+  }
+}
