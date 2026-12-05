@@ -18,6 +18,17 @@ import soil_core as sc
 import train_model as tm
 from predictor import load_model, predict
 
+# Vercel's Python entrypoint detector requires a top-level callable named
+# ``app``, ``application`` or ``handler``. Streamlit remains the UI runtime;
+# this WSGI callable gives deployments that inspect app.py a valid entrypoint
+# and explains how to run the dashboard if invoked as a regular HTTP function.
+def app(environ, start_response):
+    body = ("This project is a Streamlit application. Start it with "
+            "`streamlit run app.py`.").encode("utf-8")
+    start_response("200 OK", [("Content-Type", "text/plain; charset=utf-8"),
+                               ("Content-Length", str(len(body)))])
+    return [body]
+
 HISTORY_PATH = Path(__file__).resolve().parent / "data" / "report_history.csv"
 CAT_COLOR = {"Poor": "#c0392b", "Moderate": "#e0a100", "Good": "#2e8b3d"}
 
